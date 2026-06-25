@@ -52,6 +52,10 @@
       &:hover {
         transform: scale(1.05);
       }
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
 
     // Creating colorful placeholder gradients for the posters

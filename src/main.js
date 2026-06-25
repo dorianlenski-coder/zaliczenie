@@ -9,6 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterableRows = document.querySelectorAll('.filterable-row');
   const header = document.querySelector('.header');
 
+  // Randomly assign cover images
+  const covers = [
+    '/Untitled.jpg',
+    '/Wedsday.jpg',
+    '/shadow of rose.jpg'
+  ];
+  const posters = document.querySelectorAll('.poster');
+  posters.forEach(poster => {
+    const randomCover = covers[Math.floor(Math.random() * covers.length)];
+    poster.style.backgroundImage = `url("${randomCover}")`;
+  });
+
   // Header scroll effect
   window.addEventListener('scroll', () => {
     if (window.scrollY > 20) {
