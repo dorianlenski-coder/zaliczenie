@@ -1,5 +1,7 @@
+@use 'variables' as *;
+
 .header {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -7,38 +9,59 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  z-index: 10;
+  z-index: 100;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 10%, transparent);
+  transition: background-color 0.4s ease;
+
+  flex-wrap: wrap; // Allow nav to drop on mobile
+
+  &.is-scrolled {
+    background-color: $bg-color;
+  }
 
   &__logo {
-    color: $red;
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    
-    @media (min-width: $bp-tablet) {
-      font-size: 32px;
+    display: flex;
+    align-items: center;
+
+    img {
+      height: 30px;
+      fill: $red;
+      
+      @media (min-width: $bp-tablet) {
+        height: 45px;
+      }
     }
   }
 
   &__nav {
-    display: none; // Hidden on mobile
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    flex-grow: 1;
+    margin-top: 15px; // spacing when wrapped
+    order: 3; // drop below icons on mobile
+    width: 100%; // take full line on mobile
+    scrollbar-width: none; // Firefox
+    &::-webkit-scrollbar {
+      display: none; // Chrome
+    }
 
     @media (min-width: $bp-desktop) {
-      display: flex;
-      gap: 20px;
-      flex-grow: 1;
+      margin-top: 0;
+      order: 0; // return to normal order
+      width: auto;
       margin-left: 40px;
+    }
 
-      a {
-        font-size: 14px;
-        color: $text-secondary;
-        transition: color $transition-fast;
+    a {
+      font-size: 14px;
+      white-space: nowrap;
+      color: $text-secondary;
+      transition: color $transition-fast;
 
-        &:hover, &.active {
-          color: $text-primary;
-          font-weight: 500;
-        }
+      &:hover, &.active {
+        color: $text-primary;
+        font-weight: 500;
       }
     }
   }

@@ -1,8 +1,11 @@
+@use 'variables' as *;
+
 .rows {
   margin-top: -20px;
   position: relative;
   z-index: 3;
   padding-bottom: 50px;
+  scroll-margin-top: 80px; 
 }
 
 .row {
@@ -56,6 +59,46 @@
       .poster:nth-child(#{$i}) {
         background: linear-gradient(135deg, lighten($bg-color, $i * 5%), darken($red, $i * 5%));
       }
+    }
+  }
+}
+
+.extra-row.hidden {
+  display: none;
+}
+
+.load-more {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0 20px;
+
+  &__btn {
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: rgba(109, 109, 110, 0.7);
+    color: #fff;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+
+    &:hover {
+      background-color: rgba(109, 109, 110, 0.4);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    i {
+      font-size: 1.5rem;
     }
   }
 }

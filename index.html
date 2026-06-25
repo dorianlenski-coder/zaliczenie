@@ -8,6 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/Netflix_icon.svg" />
     <!-- MDI Icons -->
     <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
   </head>
@@ -15,13 +17,15 @@
     <div id="app">
       <!-- Header -->
       <header class="header">
-        <div class="header__logo">NETFLIX</div>
+        <a href="#" class="header__logo">
+          <img src="/Netflix_icon.svg" alt="Netflix" />
+        </a>
         <nav class="header__nav">
-          <a href="#" class="active">Strona główna</a>
-          <a href="#">Seriale i programy</a>
-          <a href="#">Filmy</a>
-          <a href="#">Nowości i popularne</a>
-          <a href="#">Moja lista</a>
+          <a href="#" class="nav-link active" data-filter="all">Strona główna</a>
+          <a href="#" class="nav-link" data-filter="series">Seriale i programy</a>
+          <a href="#" class="nav-link" data-filter="movies">Filmy</a>
+          <a href="#" class="nav-link" data-filter="new">Nowości i popularne</a>
+          <a href="#" class="nav-link" data-filter="list">Moja lista</a>
         </nav>
         <div class="header__icons">
           <i class="mdi mdi-magnify"></i>
@@ -46,8 +50,8 @@
       </section>
 
       <!-- Rows -->
-      <section class="rows">
-        <div class="row">
+      <section class="rows" id="mainRows">
+        <div class="row filterable-row" data-category="new">
           <h3 class="row__title">Popularne teraz</h3>
           <div class="row__posters">
             <!-- Will create placeholder boxes with CSS -->
@@ -59,7 +63,7 @@
             <div class="poster"></div>
           </div>
         </div>
-        <div class="row">
+        <div class="row filterable-row" data-category="movies">
           <h3 class="row__title">Komedie</h3>
           <div class="row__posters">
             <div class="poster"></div>
@@ -69,6 +73,36 @@
             <div class="poster"></div>
             <div class="poster"></div>
           </div>
+        </div>
+        
+        <!-- Extra Rows -->
+        <div class="row extra-row hidden filterable-row" data-category="series">
+          <h3 class="row__title">Thrillery</h3>
+          <div class="row__posters">
+            <div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div>
+          </div>
+        </div>
+        <div class="row extra-row hidden filterable-row" data-category="movies">
+          <h3 class="row__title">Sci-Fi</h3>
+          <div class="row__posters">
+            <div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div>
+          </div>
+        </div>
+        <div class="row extra-row hidden filterable-row" data-category="series">
+          <h3 class="row__title">Dokumentalne</h3>
+          <div class="row__posters">
+            <div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div><div class="poster"></div>
+          </div>
+        </div>
+        <div class="row extra-row hidden filterable-row" data-category="list">
+          <h3 class="row__title">Moja lista</h3>
+          <div class="row__posters">
+            <div class="poster"></div><div class="poster"></div><div class="poster"></div>
+          </div>
+        </div>
+
+        <div class="load-more">
+          <button id="loadMoreBtn" class="load-more__btn"><i class="mdi mdi-chevron-down"></i> Pokaż więcej</button>
         </div>
       </section>
     </div>
