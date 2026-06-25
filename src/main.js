@@ -17,7 +17,16 @@ document.addEventListener('DOMContentLoaded', () => {
     '/cover_fantasy_1782381883004.png',
     '/cover_heist_1782381872075.png',
     '/cover_sci_fi_1782381860720.png',
-    '/cover_thriller_1782381893648.png'
+    '/cover_thriller_1782381893648.png',
+    '/cover_anime_1782382821873.png',
+    'https://picsum.photos/400/600?random=11',
+    'https://picsum.photos/400/600?random=12',
+    'https://picsum.photos/400/600?random=13',
+    'https://picsum.photos/400/600?random=14',
+    'https://picsum.photos/400/600?random=15',
+    'https://picsum.photos/400/600?random=16',
+    'https://picsum.photos/400/600?random=17',
+    'https://picsum.photos/400/600?random=18'
   ];
   const posters = document.querySelectorAll('.poster');
   posters.forEach(poster => {
