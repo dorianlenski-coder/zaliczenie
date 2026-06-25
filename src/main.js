@@ -13,7 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const covers = [
     '/Untitled.jpg',
     '/Wedsday.jpg',
-    '/shadow of rose.jpg'
+    '/shadow of rose.jpg',
+    '/cover_fantasy_1782381883004.png',
+    '/cover_heist_1782381872075.png',
+    '/cover_sci_fi_1782381860720.png',
+    '/cover_thriller_1782381893648.png'
   ];
   const posters = document.querySelectorAll('.poster');
   posters.forEach(poster => {
@@ -87,9 +91,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Smooth scroll down to the content area
-      const rowsSection = document.getElementById('mainRows');
-      if (rowsSection) {
-        rowsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (filterType !== 'all') {
+        const rowsSection = document.getElementById('mainRows');
+        if (rowsSection) {
+          rowsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       }
     });
   });

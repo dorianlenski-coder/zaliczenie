@@ -42,4 +42,4 @@ This is a responsive, mobile-first Netflix UI clone created for a web developmen
    ```
 
 ## Author
-Developed as part of the "Informatyka 25-29" course assignment.
+
