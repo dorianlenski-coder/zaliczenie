@@ -61,7 +61,7 @@
     // Creating colorful placeholder gradients for the posters
     @for $i from 1 through 6 {
       .poster:nth-child(#{$i}) {
-        background: linear-gradient(135deg, lighten($bg-color, $i * 5%), darken($red, $i * 5%));
+        background-image: linear-gradient(135deg, lighten($bg-color, $i * 5%), darken($red, $i * 5%));
       }
     }
   }
