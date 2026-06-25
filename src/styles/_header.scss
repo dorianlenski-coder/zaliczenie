@@ -1,0 +1,64 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 10%, transparent);
+
+  &__logo {
+    color: $red;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    
+    @media (min-width: $bp-tablet) {
+      font-size: 32px;
+    }
+  }
+
+  &__nav {
+    display: none; // Hidden on mobile
+
+    @media (min-width: $bp-desktop) {
+      display: flex;
+      gap: 20px;
+      flex-grow: 1;
+      margin-left: 40px;
+
+      a {
+        font-size: 14px;
+        color: $text-secondary;
+        transition: color $transition-fast;
+
+        &:hover, &.active {
+          color: $text-primary;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    i {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .kids {
+      display: none;
+      @media (min-width: $bp-tablet) {
+        display: block;
+        font-size: 14px;
+      }
+    }
+  }
+}

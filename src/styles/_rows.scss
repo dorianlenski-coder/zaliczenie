@@ -1,0 +1,61 @@
+.rows {
+  margin-top: -20px;
+  position: relative;
+  z-index: 3;
+  padding-bottom: 50px;
+}
+
+.row {
+  margin-bottom: 30px;
+  padding: 0 4%;
+
+  &__title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: $text-secondary;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+
+  &__posters {
+    display: flex;
+    gap: 10px;
+    overflow-x: scroll;
+    overflow-y: hidden;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .poster {
+      min-width: 120px;
+      height: 180px;
+      background-color: #2b2b2b;
+      border-radius: 4px;
+      transition: transform $transition-fast;
+      cursor: pointer;
+
+      @media (min-width: $bp-tablet) {
+        min-width: 180px;
+        height: 270px;
+      }
+
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+
+    // Creating colorful placeholder gradients for the posters
+    @for $i from 1 through 6 {
+      .poster:nth-child(#{$i}) {
+        background: linear-gradient(135deg, lighten($bg-color, $i * 5%), darken($red, $i * 5%));
+      }
+    }
+  }
+}

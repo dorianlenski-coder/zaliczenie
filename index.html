@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix Clone</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- MDI Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <div class="header__logo">NETFLIX</div>
+        <nav class="header__nav">
+          <a href="#" class="active">Strona główna</a>
+          <a href="#">Seriale i programy</a>
+          <a href="#">Filmy</a>
+          <a href="#">Nowości i popularne</a>
+          <a href="#">Moja lista</a>
+        </nav>
+        <div class="header__icons">
+          <i class="mdi mdi-magnify"></i>
+          <p class="kids">Dzieci</p>
+          <i class="mdi mdi-bell"></i>
+          <i class="mdi mdi-account-box"></i>
+        </div>
+      </header>
+
+      <!-- Hero Section -->
+      <section class="hero" style="background-image: url('/hero_banner.png')">
+        <div class="hero__overlay"></div>
+        <div class="hero__content">
+          <h1 class="hero__title">MROCZNA TWIERDZA</h1>
+          <h2 class="hero__subtitle">Top 1 w Polsce dzisiaj</h2>
+          <p class="hero__description">Kiedy zapada mrok, tylko oni mogą ocalić to, co pozostało z dawnego świata. Przygotuj się na najbardziej epicką podróż tego roku.</p>
+          <div class="hero__buttons">
+            <button class="btn btn--play"><i class="mdi mdi-play"></i> Odtwórz</button>
+            <button class="btn btn--info"><i class="mdi mdi-information-outline"></i> Więcej informacji</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rows -->
+      <section class="rows">
+        <div class="row">
+          <h3 class="row__title">Popularne teraz</h3>
+          <div class="row__posters">
+            <!-- Will create placeholder boxes with CSS -->
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+          </div>
+        </div>
+        <div class="row">
+          <h3 class="row__title">Komedie</h3>
+          <div class="row__posters">
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+            <div class="poster"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
